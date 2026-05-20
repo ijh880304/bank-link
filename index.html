@@ -149,8 +149,8 @@
     <p>계좌번호와 금액은 이 화면 안에서만 링크 생성에 사용됩니다. 서버로 전송하지 않습니다.</p>
     <div class="form">
       <label>은행코드 <input id="bankCode" inputmode="numeric" autocomplete="off" value="020"></label>
-      <label>계좌번호 <input id="accountNo" inputmode="numeric" autocomplete="off" placeholder="계좌번호 입력"></label>
-      <label>금액 <input id="amount" inputmode="numeric" autocomplete="off" placeholder="금액 입력"></label>
+      <label>계좌번호 <input id="accountNo" inputmode="numeric" autocomplete="off" value="1005304132461" placeholder="계좌번호 입력"></label>
+      <label>금액 <input id="amount" inputmode="numeric" autocomplete="off" value="26050" placeholder="금액 입력"></label>
       <button type="button" id="buildWooriLinks">우리은행 후보 링크 만들기</button>
     </div>
 
@@ -218,6 +218,7 @@
     }
 
     document.getElementById("buildWooriLinks").addEventListener("click", buildWooriLinks);
+    buildWooriLinks();
   </script>
 </body>
 </html>
