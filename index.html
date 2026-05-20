@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bank Link Test</title>
+  <title>관리비 송금 링크</title>
   <style>
     :root {
       color-scheme: light;
       --bg: #f7f8fa;
       --panel: #ffffff;
-      --text: #16181d;
-      --muted: #5d6675;
-      --line: #dce1e8;
+      --text: #15171d;
+      --muted: #5b6472;
+      --line: #dce2ea;
+      --primary: #1769e0;
       --button: #edf1f5;
-      --button-active: #dfe7f1;
       --warn-bg: #fff4df;
       --warn-line: #f1c477;
     }
@@ -35,11 +35,11 @@
     }
 
     h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
-    h2 { margin: 28px 0 10px; font-size: 18px; letter-spacing: 0; }
-    p { margin: 0 0 16px; color: var(--muted); }
+    h2 { margin: 26px 0 10px; font-size: 18px; letter-spacing: 0; }
+    p { margin: 0 0 14px; color: var(--muted); }
 
     .notice {
-      margin: 18px 0 22px;
+      margin: 18px 0 20px;
       padding: 14px;
       border: 1px solid var(--warn-line);
       border-radius: 8px;
@@ -48,14 +48,26 @@
       font-weight: 650;
     }
 
-    .group, .form { display: grid; gap: 10px; }
-
-    .form {
+    .summary, .form {
+      display: grid;
+      gap: 10px;
       padding: 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--panel);
     }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .label { color: var(--muted); font-weight: 700; }
+    .value { text-align: right; font-weight: 800; word-break: break-word; }
 
     label {
       display: grid;
@@ -77,148 +89,144 @@
       font-weight: 650;
     }
 
-    button {
-      min-height: 48px;
+    button, a.action {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      padding: 15px 16px;
       border: 0;
       border-radius: 8px;
-      background: #1769e0;
+      background: var(--primary);
       color: #fff;
       font: inherit;
-      font-weight: 800;
+      font-weight: 850;
+      text-align: center;
+      text-decoration: none;
     }
 
-    a {
+    a.secondary {
       display: block;
-      min-height: 52px;
-      padding: 14px 16px;
+      min-height: 48px;
+      padding: 13px 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--button);
       color: var(--text);
+      font-weight: 750;
+      text-align: center;
       text-decoration: none;
-      font-weight: 700;
       word-break: break-word;
     }
 
-    a:active { background: var(--button-active); }
-
-    .meta {
-      margin-top: 4px;
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .empty {
-      padding: 14px;
-      border: 1px dashed var(--line);
-      border-radius: 8px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.5);
-    }
+    .group { display: grid; gap: 10px; }
+    .meta { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 500; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Bank Link Test</h1>
-    <p>Android에서 은행/송금 앱 딥링크가 어디까지 열리는지 확인하는 테스트 페이지입니다.</p>
+    <h1>관리비 송금 링크</h1>
+    <p>명세서에서 파싱한 금액과 계좌로 토스 송금 화면을 엽니다.</p>
 
-    <div class="notice">테스트용입니다. 실제 이체 버튼이나 인증은 누르지 마세요.</div>
+    <div class="notice">송금은 자동 실행되지 않습니다. 토스 화면에서 받는 사람, 계좌, 금액을 직접 확인한 뒤 인증하세요.</div>
 
-    <h2>앱 열기</h2>
+    <section class="summary" aria-label="송금 정보">
+      <div class="row"><span class="label">금액</span><span class="value" id="amountText"></span></div>
+      <div class="row"><span class="label">은행</span><span class="value" id="bankText"></span></div>
+      <div class="row"><span class="label">계좌</span><span class="value" id="accountText"></span></div>
+      <div class="row"><span class="label">예금주</span><span class="value" id="holderText"></span></div>
+    </section>
+
+    <h2>토스 송금</h2>
     <div class="group">
-      <a href="toss://">토스 열기 <span class="meta">toss://</span></a>
-      <a href="supertoss://">토스 후보 2 <span class="meta">supertoss://</span></a>
-      <a href="kakaobank://">카카오뱅크 열기 <span class="meta">kakaobank://</span></a>
-      <a href="kakaopay://">카카오페이 열기 <span class="meta">kakaopay://</span></a>
-      <a href="wooribank://">우리은행 열기 <span class="meta">wooribank://</span></a>
-      <a href="wonbanking://">우리WON 후보 <span class="meta">wonbanking://</span></a>
+      <a class="action" id="androidIntentLink" href="#">토스로 송금 열기</a>
+      <a class="secondary" id="customSchemeLink" href="#">토스 custom scheme 열기</a>
     </div>
 
-    <h2>송금 후보</h2>
-    <div class="group">
-      <a href="toss://transfer?bank=020&amp;account=123456789012&amp;amount=100">토스 transfer 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
-      <a href="toss://send?bank=020&amp;account=123456789012&amp;amount=100">토스 send 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
-      <a href="kakaobank://transfer?bank=020&amp;account=123456789012&amp;amount=100">카카오뱅크 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
-      <a href="kakaopay://send?bank=020&amp;account=123456789012&amp;amount=100">카카오페이 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
-      <a href="wonbanking://transfer?bank=020&amp;account=123456789012&amp;amount=100">우리WON 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
-    </div>
-
-    <h2>우리은행 자동입력 점검</h2>
-    <p>계좌번호와 금액은 이 화면 안에서만 링크 생성에 사용됩니다. 서버로 전송하지 않습니다.</p>
+    <h2>값 수정</h2>
     <div class="form">
-      <label>은행코드 <input id="bankCode" inputmode="numeric" autocomplete="off" value="020"></label>
-      <label>계좌번호 <input id="accountNo" inputmode="numeric" autocomplete="off" value="1005304132461" placeholder="계좌번호 입력"></label>
-      <label>금액 <input id="amount" inputmode="numeric" autocomplete="off" value="26050" placeholder="금액 입력"></label>
-      <button type="button" id="buildWooriLinks">우리은행 후보 링크 만들기</button>
-    </div>
-
-    <h2>우리은행 생성 링크</h2>
-    <div class="group" id="wooriLinks">
-      <div class="empty">값을 입력하고 버튼을 누르면 후보 링크가 생성됩니다.</div>
+      <label>은행코드 <input id="bankCode" inputmode="numeric" autocomplete="off"></label>
+      <label>은행명 <input id="bankName" autocomplete="off"></label>
+      <label>계좌번호 <input id="accountNo" inputmode="numeric" autocomplete="off"></label>
+      <label>금액 <input id="amount" inputmode="numeric" autocomplete="off"></label>
+      <label>예금주 <input id="holder" autocomplete="off"></label>
+      <button type="button" id="updateLinks">링크 다시 만들기</button>
     </div>
   </main>
 
   <script>
-    const wooriVariants = [
-      ["wonbanking transfer 기본", "wonbanking://transfer", { bank: "bank", account: "account", amount: "amount" }],
-      ["wonbanking transfer bankCode/accountNo", "wonbanking://transfer", { bank: "bankCode", account: "accountNo", amount: "amount" }],
-      ["wonbanking transfer bankCd/acno/tram", "wonbanking://transfer", { bank: "bankCd", account: "acno", amount: "tram" }],
-      ["wonbanking send 기본", "wonbanking://send", { bank: "bank", account: "account", amount: "amount" }],
-      ["wonbanking remittance 기본", "wonbanking://remittance", { bank: "bank", account: "account", amount: "amount" }],
-      ["wooribank transfer 기본", "wooribank://transfer", { bank: "bank", account: "account", amount: "amount" }],
-      ["wooribank transfer bankCode/accountNo", "wooribank://transfer", { bank: "bankCode", account: "accountNo", amount: "amount" }],
-      ["wooribank transfer recvBankCode/recvAccountNo", "wooribank://transfer", { bank: "recvBankCode", account: "recvAccountNo", amount: "amount" }],
-      ["wooriwonbanking transfer 기본", "wooriwonbanking://transfer", { bank: "bank", account: "account", amount: "amount" }],
-      ["우리은행 앱 열기만", "wonbanking://", null]
-    ];
+    const defaults = {
+      bankCode: "020",
+      bank: "우리은행",
+      accountNo: "1005304132461",
+      amount: "26050",
+      holder: "한신아이티타워 2 차 입주자대표회의"
+    };
 
-    function onlyDigits(value) {
-      return value.replace(/\D/g, "");
+    function digits(value) {
+      return String(value || "").replace(/\D/g, "");
     }
 
-    function makeUrl(base, keys, values) {
-      if (!keys) return base;
-      const params = new URLSearchParams();
-      params.set(keys.bank, values.bank);
-      params.set(keys.account, values.account);
-      params.set(keys.amount, values.amount);
-      return `${base}?${params.toString()}`;
-    }
-
-    function buildWooriLinks() {
-      const values = {
-        bank: onlyDigits(document.getElementById("bankCode").value),
-        account: onlyDigits(document.getElementById("accountNo").value),
-        amount: onlyDigits(document.getElementById("amount").value)
+    function params() {
+      const query = new URLSearchParams(location.search);
+      return {
+        bankCode: digits(query.get("bankCode") || defaults.bankCode),
+        bank: query.get("bank") || defaults.bank,
+        accountNo: digits(query.get("accountNo") || defaults.accountNo),
+        amount: digits(query.get("amount") || defaults.amount),
+        holder: query.get("holder") || defaults.holder
       };
-      const target = document.getElementById("wooriLinks");
-      target.innerHTML = "";
-
-      if (!values.bank || !values.account || !values.amount) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "은행코드, 계좌번호, 금액을 모두 입력하세요.";
-        target.append(empty);
-        return;
-      }
-
-      for (const [label, base, keys] of wooriVariants) {
-        const url = makeUrl(base, keys, values);
-        const link = document.createElement("a");
-        const meta = document.createElement("span");
-        link.href = url;
-        link.textContent = label;
-        meta.className = "meta";
-        meta.textContent = url;
-        link.append(meta);
-        target.append(link);
-      }
     }
 
-    document.getElementById("buildWooriLinks").addEventListener("click", buildWooriLinks);
-    buildWooriLinks();
+    function formatWon(value) {
+      const number = Number(digits(value));
+      return `${number.toLocaleString("ko-KR")}원`;
+    }
+
+    function accountDisplay(value) {
+      const account = digits(value);
+      if (account.length === 13 && account.startsWith("1005")) {
+        return `${account.slice(0, 4)}-${account.slice(4, 7)}-${account.slice(7)}`;
+      }
+      return account;
+    }
+
+    function makeLinks(data) {
+      const linkParams = `bankCode=${encodeURIComponent(data.bankCode)}&accountNo=${encodeURIComponent(data.accountNo)}&amount=${encodeURIComponent(data.amount)}`;
+      return {
+        intent: `intent://send?${linkParams}#Intent;scheme=supertoss;package=viva.republica.toss;S.browser_fallback_url=https%3A%2F%2Ftoss.im;end`,
+        scheme: `supertoss://send?${linkParams}`
+      };
+    }
+
+    function render(data) {
+      document.getElementById("amountText").textContent = formatWon(data.amount);
+      document.getElementById("bankText").textContent = `${data.bank} (${data.bankCode})`;
+      document.getElementById("accountText").textContent = accountDisplay(data.accountNo);
+      document.getElementById("holderText").textContent = data.holder;
+
+      document.getElementById("bankCode").value = data.bankCode;
+      document.getElementById("bankName").value = data.bank;
+      document.getElementById("accountNo").value = data.accountNo;
+      document.getElementById("amount").value = data.amount;
+      document.getElementById("holder").value = data.holder;
+
+      const links = makeLinks(data);
+      document.getElementById("androidIntentLink").href = links.intent;
+      document.getElementById("customSchemeLink").href = links.scheme;
+    }
+
+    function readForm() {
+      return {
+        bankCode: digits(document.getElementById("bankCode").value),
+        bank: document.getElementById("bankName").value.trim() || defaults.bank,
+        accountNo: digits(document.getElementById("accountNo").value),
+        amount: digits(document.getElementById("amount").value),
+        holder: document.getElementById("holder").value.trim() || defaults.holder
+      };
+    }
+
+    document.getElementById("updateLinks").addEventListener("click", () => render(readForm()));
+    render(params());
   </script>
 </body>
 </html>
