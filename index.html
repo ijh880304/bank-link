@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Link Test</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --text: #16181d;
+      --muted: #5d6675;
+      --line: #dce1e8;
+      --button: #edf1f5;
+      --button-active: #dfe7f1;
+      --warn-bg: #fff4df;
+      --warn-line: #f1c477;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(100%, 640px);
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .notice {
+      margin: 18px 0 22px;
+      padding: 14px;
+      border: 1px solid var(--warn-line);
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: #4d3511;
+      font-weight: 650;
+    }
+
+    .group {
+      display: grid;
+      gap: 10px;
+    }
+
+    a {
+      display: block;
+      min-height: 52px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--button);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    a:active {
+      background: var(--button-active);
+    }
+
+    .meta {
+      margin-top: 4px;
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bank Link Test</h1>
+    <p>Android에서 은행/송금 앱 딥링크가 어디까지 열리는지 확인하는 테스트 페이지입니다.</p>
+
+    <div class="notice">테스트용입니다. 실제 이체 버튼이나 인증은 누르지 마세요.</div>
+
+    <h2>앱 열기</h2>
+    <div class="group">
+      <a href="toss://">토스 열기 <span class="meta">toss://</span></a>
+      <a href="supertoss://">토스 후보 2 <span class="meta">supertoss://</span></a>
+      <a href="kakaobank://">카카오뱅크 열기 <span class="meta">kakaobank://</span></a>
+      <a href="kakaopay://">카카오페이 열기 <span class="meta">kakaopay://</span></a>
+      <a href="wooribank://">우리은행 열기 <span class="meta">wooribank://</span></a>
+      <a href="wonbanking://">우리WON 후보 <span class="meta">wonbanking://</span></a>
+    </div>
+
+    <h2>송금 후보</h2>
+    <div class="group">
+      <a href="toss://transfer?bank=020&amp;account=123456789012&amp;amount=100">토스 transfer 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
+      <a href="toss://send?bank=020&amp;account=123456789012&amp;amount=100">토스 send 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
+      <a href="kakaobank://transfer?bank=020&amp;account=123456789012&amp;amount=100">카카오뱅크 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
+      <a href="kakaopay://send?bank=020&amp;account=123456789012&amp;amount=100">카카오페이 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
+      <a href="wonbanking://transfer?bank=020&amp;account=123456789012&amp;amount=100">우리WON 송금 후보 <span class="meta">bank=020, account=123456789012, amount=100</span></a>
+    </div>
+  </main>
+</body>
+</html>
